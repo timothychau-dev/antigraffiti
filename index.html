@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANTIGRAFFITI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141115'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23ff2e88'/%3E%3Cpath d='M16 9 L14 4 L18 4 Z' fill='%23ff2e88'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud" aria-label="Controls">
+      <div class="hud-top">
+        <h1 class="brand">ANTIGRAFFITI</h1>
+
+        <div class="mode-switch" role="group" aria-label="Tool mode">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            data-mode="spray"
+            aria-pressed="true"
+          >
+            Spray
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            data-mode="clean"
+            aria-pressed="false"
+          >
+            Clean
+          </button>
+        </div>
+
+        <div class="swatches" role="group" aria-label="Spray colors">
+          <button type="button" class="swatch is-active" data-color="#ff2e88" aria-label="Neon Magenta" title="Neon Magenta"></button>
+          <button type="button" class="swatch" data-color="#19e3ff" aria-label="Electric Cyan" title="Electric Cyan"></button>
+          <button type="button" class="swatch" data-color="#b8ff24" aria-label="Acid Lime" title="Acid Lime"></button>
+          <button type="button" class="swatch" data-color="#ff7b1c" aria-label="Sodium Tangerine" title="Sodium Tangerine"></button>
+          <button type="button" class="swatch" data-color="#a855f7" aria-label="Ultraviolet" title="Ultraviolet"></button>
+          <button type="button" class="swatch" data-color="#ebe7df" aria-label="Chrome Bone" title="Chrome Bone"></button>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Spray tags the night wall. Gravity runs the wrong way. Clean buffs the fresh paint, but the old mural remembers.
+      </p>
+    </header>
+
+    <main class="wall-stage" id="wall-stage">
+      <canvas id="layer-brick" class="wall-layer" aria-hidden="true"></canvas>
+      <canvas id="layer-mural" class="wall-layer" aria-hidden="true"></canvas>
+      <canvas id="layer-buff" class="wall-layer" aria-hidden="true"></canvas>
+      <canvas id="layer-ghost" class="wall-layer" aria-hidden="true"></canvas>
+      <canvas id="layer-paint" class="wall-layer" aria-label="Interactive night brick wall"></canvas>
+      <canvas id="layer-fx" class="wall-layer" aria-hidden="true"></canvas>
+      <canvas id="layer-lighting" class="wall-layer" aria-hidden="true"></canvas>
+
+      <div id="wall-whisper" class="wall-whisper" aria-live="polite"></div>
+      <div id="custom-cursor" class="custom-cursor is-spray" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
